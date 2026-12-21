@@ -87,7 +87,7 @@ docker-build-dev: ## Build development Docker image
 
 docker-run: ## Run Docker container
 	@echo "$(GREEN)Running Docker container...$(NC)"
-	docker run -d -p 8080:80 --name $(APP_NAME) $(DOCKER_IMAGE):latest
+	docker run -d -p 8080:8080 --name $(APP_NAME) $(DOCKER_IMAGE):latest
 
 docker-run-dev: ## Run development Docker container
 	@echo "$(GREEN)Running development Docker container...$(NC)"
