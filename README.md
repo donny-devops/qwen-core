@@ -38,8 +38,8 @@ A beautiful, feature-rich Pomodoro timer application built with React, TypeScrip
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+- Node.js 20+ (the version CI uses)
+- npm
 
 ### Installation
 
@@ -48,8 +48,8 @@ A beautiful, feature-rich Pomodoro timer application built with React, TypeScrip
 git clone https://github.com/donny-devops/qwen-core.git
 cd qwen-core
 
-# Install dependencies
-npm install
+# Install dependencies (exact versions from package-lock.json)
+npm ci
 
 # Start development server
 npm run dev
@@ -61,7 +61,18 @@ npm run dev
 npm run build
 ```
 
-The built files will be in the `dist/` directory.
+The built files will be in the `dist/` directory. CI runs `npm run typecheck` and
+`npm run build` on every push and pull request.
+
+### Run with Docker
+
+```bash
+docker build -t qwencore .                        # production image (unprivileged nginx)
+docker run -d -p 8080:8080 --name qwencore qwencore
+curl http://localhost:8080/health                 # -> healthy
+```
+
+`docker compose up -d` does the same; `docker compose --profile dev up` runs the Vite dev server on port 5173.
 
 ## ⌨️ Keyboard Shortcuts
 

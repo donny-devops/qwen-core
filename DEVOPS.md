@@ -170,7 +170,7 @@ docker build \
 
 ```bash
 # Production
-docker run -d -p 8080:80 --name qwencore qwencore:latest
+docker run -d -p 8080:8080 --name qwencore qwencore:latest
 
 # Development
 docker run -d -p 5173:5173 -v $(pwd):/app --name qwencore-dev qwencore:dev
@@ -269,7 +269,7 @@ docker pull donnydevops/qwencore:latest
 
 # Run
 docker run -d \
-  -p 80:80 \
+  -p 80:8080 \
   --restart unless-stopped \
   --name qwencore \
   donnydevops/qwencore:latest
@@ -299,7 +299,7 @@ npm run deploy
 
 **HTTP Endpoint:**
 ```bash
-curl http://localhost:80/health
+curl http://localhost:8080/health
 # Returns: "healthy"
 ```
 
